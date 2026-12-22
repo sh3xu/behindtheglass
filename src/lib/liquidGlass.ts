@@ -1,0 +1,5 @@
+export const liquidGlass = 'liquid-glass'
+export const liquidGlassNav = 'liquid-glass liquid-glass-nav'
+export const liquidGlassInset = 'liquid-glass-inset'
+export const liquidGlassChip = 'liquid-glass-chip'
+export const liquidGlassStrong = 'liquid-glass liquid-glass-strong'
