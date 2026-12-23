@@ -66,32 +66,55 @@ export function clampArmTarget(
   targetY: number,
   layout: FigureLayout,
   size: HandSize,
+  currentAngle?: number,
 ): ClampedTarget {
   const shoulder = shoulderFor(layout, side)
-  const posed = polarClamp(side, targetX, targetY, layout)
+  const posed = polarClamp(side, targetX, targetY, layout, currentAngle)
   const confined = confineToLane(side, posed.x, posed.y, layout, size)
-  const settled = polarClamp(side, confined.x, confined.y, layout)
-  const laned = confineToLane(side, settled.x, settled.y, layout, size)
-  const dx = laned.x - shoulder.x
-  const dy = laned.y - shoulder.y
+  const dx = confined.x - shoulder.x
+  const dy = confined.y - shoulder.y
   const distance = Math.hypot(dx, dy)
   const angle = clampArmAngle(
     side,
     distance < 0.001 ? posed.angle : Math.atan2(dy, dx),
+    currentAngle ?? posed.angle,
   )
+  const settled = confineToLane(
+    side,
+    shoulder.x + Math.cos(angle) * clamp(distance, armReach(layout).min, armReach(layout).max),
+    shoulder.y + Math.sin(angle) * clamp(distance, armReach(layout).min, armReach(layout).max),
+    layout,
+    size,
+  )
+  const settledDx = settled.x - shoulder.x
+  const settledDy = settled.y - shoulder.y
+  const settledDistance = Math.hypot(settledDx, settledDy)
 
   return {
-    x: laned.x,
-    y: laned.y,
-    angle,
-    distance,
+    x: settled.x,
+    y: settled.y,
+    angle: clampArmAngle(
+      side,
+      settledDistance < 0.001 ? angle : Math.atan2(settledDy, settledDx),
+      angle,
+    ),
+    distance: settledDistance,
   }
 }
 
-export function clampArmAngle(side: HandSide, angle: number): number {
+export function clampArmAngle(side: HandSide, angle: number, currentAngle?: number): number {
   const wrapped = normalizeAngle(angle)
   if (side === 'left') {
     if (wrapped > ARM_LEFT_INWARD_UP && wrapped < ARM_LEFT_INWARD_DOWN) {
+      if (currentAngle !== undefined) {
+        const current = normalizeAngle(currentAngle)
+        if (current <= ARM_LEFT_INWARD_UP) {
+          return ARM_LEFT_INWARD_UP
+        }
+        if (current >= ARM_LEFT_INWARD_DOWN) {
+          return ARM_LEFT_INWARD_DOWN
+        }
+      }
       const toUp = wrapped - ARM_LEFT_INWARD_UP
       const toDown = ARM_LEFT_INWARD_DOWN - wrapped
       return toUp < toDown ? ARM_LEFT_INWARD_UP : ARM_LEFT_INWARD_DOWN
@@ -166,6 +189,7 @@ function polarClamp(
   targetX: number,
   targetY: number,
   layout: FigureLayout,
+  currentAngle?: number,
 ): ClampedTarget {
   const shoulder = shoulderFor(layout, side)
   const reach = armReach(layout)
@@ -177,7 +201,7 @@ function polarClamp(
     rawDistance < 0.001
       ? Math.atan2(fallback.y - shoulder.y, fallback.x - shoulder.x)
       : Math.atan2(dy, dx)
-  const angle = clampArmAngle(side, rawAngle)
+  const angle = clampArmAngle(side, rawAngle, currentAngle)
   const distance = clamp(rawDistance, reach.min, reach.max)
 
   return {
@@ -198,11 +222,14 @@ function confineToLane(
   const padX = size.width * 0.42
   const padY = size.height * 0.28
   const gap = Math.max(size.width * HAND_LANE_GAP_RATIO, layout.width * 0.08)
-  const minX = side === 'left' ? padX : layout.viewWidth * 0.5 + gap
-  const maxX = side === 'left' ? layout.viewWidth * 0.5 - gap : layout.viewWidth - padX
+  const center = layout.x + layout.width * 0.5
+  const screenMin = Math.min(padX, layout.viewWidth - padX)
+  const screenMax = Math.max(padX, layout.viewWidth - padX)
+  const minX = side === 'left' ? screenMin : clamp(center + gap, screenMin, screenMax)
+  const maxX = side === 'left' ? clamp(center - gap, screenMin, screenMax) : screenMax
 
   return {
     x: clamp(x, Math.min(minX, maxX), Math.max(minX, maxX)),
-    y: clamp(y, padY, layout.viewHeight - padY),
+    y: clamp(y, padY, Math.max(padY, layout.viewHeight - padY)),
   }
 }

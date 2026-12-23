@@ -27,7 +27,7 @@ export function SiteHeader() {
           to="/"
           className={cn(
             liquidGlassChip,
-            'inline-flex items-center gap-2 px-4 py-2 font-serif text-2xl tracking-wide text-foreground',
+            'inline-flex items-center gap-2 px-4 py-2 font-serif text-xl whitespace-nowrap tracking-wide text-foreground sm:text-2xl',
           )}
           {...haunt.onHover('whisper', { text: 'You were not supposed to come this close.' })}
         >
@@ -45,8 +45,7 @@ export function SiteHeader() {
                   cn(
                     liquidGlassChip,
                     'px-4 py-2 text-sm text-foreground transition-colors hover:text-foreground',
-                    isActive &&
-                      'bg-white/35 text-foreground shadow-[inset_0_1px_0_rgb(255_255_255_/_0.75)]',
+                    isActive && 'glass-active text-foreground',
                   )
                 }
                 {...(item.to === '/stories' ? haunt.onHover('lean-in') : {})}
@@ -82,7 +81,7 @@ export function SiteHeader() {
                       cn(
                         liquidGlassChip,
                         'px-4 py-2.5 text-sm text-foreground',
-                        isActive && 'bg-white/40',
+                        isActive && 'glass-active',
                       )
                     }
                   >

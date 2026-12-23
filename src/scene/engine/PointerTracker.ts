@@ -16,6 +16,7 @@ export class PointerTracker {
   private pressInside = false
   private lastActiveAt = performance.now()
   private attached = false
+  private sideSplit = 0.5
   private readonly options: PointerTrackerOptions
 
   constructor(options: PointerTrackerOptions) {
@@ -49,6 +50,10 @@ export class PointerTracker {
     window.removeEventListener('pointercancel', this.handleUp)
     window.removeEventListener('keydown', this.handleKey)
     this.attached = false
+  }
+
+  setSideSplit(ratio: number): void {
+    this.sideSplit = ratio
   }
 
   snapshot(): PointerSnapshot {
@@ -93,7 +98,7 @@ export class PointerTracker {
       x,
       y,
       inside: x >= 0 && y >= 0 && x <= bounds.width && y <= bounds.height,
-      side: x < bounds.width * 0.5 ? 'left' : 'right',
+      side: x < bounds.width * this.sideSplit ? 'left' : 'right',
     }
   }
 

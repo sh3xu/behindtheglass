@@ -10,10 +10,10 @@ const buttonVariants = cva(
       variant: {
         default: 'rounded-full bg-foreground text-background hover:bg-foreground/90',
         secondary:
-          'liquid-glass-inset rounded-full text-foreground hover:bg-white/40',
+          'liquid-glass-inset glass-hover rounded-full text-foreground',
         outline:
-          'liquid-glass-chip rounded-full text-foreground hover:bg-white/45',
-        ghost: 'hover:bg-white/35 hover:text-foreground',
+          'liquid-glass-chip glass-hover rounded-full text-foreground',
+        ghost: 'glass-hover hover:text-foreground',
         destructive: 'bg-destructive text-white hover:bg-destructive/90',
         link: 'text-primary underline-offset-4 hover:underline',
       },

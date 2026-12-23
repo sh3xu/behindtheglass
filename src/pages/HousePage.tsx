@@ -1,5 +1,3 @@
-import { HouseRules } from '@/components/house/HouseRules'
-import { WarningBanner } from '@/components/house/WarningBanner'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -12,24 +10,20 @@ export function HousePage() {
       <PageHeader
         eyebrow="The house"
         title="Notes from the other side"
-        description="A short record of what the staff will admit, and what the glass keeps repeating."
+        description="A short record of the rooms behind the pane."
       />
-      <WarningBanner />
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <Card>
-          <CardHeader>
-            <CardTitle>Field notes</CardTitle>
-          </CardHeader>
-          <CardContent className="grid gap-3 text-foreground">
-            {houseNotes.map((note) => (
-              <p key={note} className={`${liquidGlassInset} p-4`}>
-                {note}
-              </p>
-            ))}
-          </CardContent>
-        </Card>
-        <HouseRules />
-      </div>
+      <Card className="max-w-3xl">
+        <CardHeader>
+          <CardTitle>Field notes</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-3 text-foreground">
+          {houseNotes.map((note) => (
+            <p key={note} className={`${liquidGlassInset} p-4`}>
+              {note}
+            </p>
+          ))}
+        </CardContent>
+      </Card>
     </PageContainer>
   )
 }

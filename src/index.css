@@ -4,14 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: "Quiet Horror Story";
-  src: url("/fonts/quiet-horror-story/Quiet Horror Story.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Horror Dingbats";
   src: url("/fonts/horror-dingbats/HorrorDingbats.ttf") format("truetype");
   font-weight: 400;
@@ -20,8 +12,8 @@
 }
 
 @theme inline {
-  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Quiet Horror Story", "Times New Roman", serif;
+  --font-sans: "Jim Nightshade", cursive;
+  --font-serif: "Jim Nightshade", cursive;
   --font-emoji: "Horror Dingbats", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -47,29 +39,53 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+@property --night {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 :root {
+  --night: 0;
   --radius: 1.85rem;
-  --background: #ffffff;
-  --foreground: #111111;
-  --card: rgb(255 255 255 / 0.28);
-  --card-foreground: #111111;
-  --popover: rgb(255 255 255 / 0.42);
-  --popover-foreground: #111111;
-  --primary: #111111;
-  --primary-foreground: #ffffff;
-  --secondary: rgb(255 255 255 / 0.22);
-  --secondary-foreground: #111111;
-  --muted: rgb(17 17 17 / 0.06);
-  --muted-foreground: #111111;
-  --accent: rgb(255 255 255 / 0.28);
-  --accent-foreground: #111111;
-  --destructive: #111111;
-  --border: rgb(255 255 255 / 0.55);
-  --input: rgb(17 17 17 / 0.16);
-  --ring: #111111;
+  --background: color-mix(in srgb, #ffffff, #0b0b0b calc(var(--night) * 100%));
+  --foreground: color-mix(in srgb, #111111, #f4f4f4 calc(var(--night) * 100%));
+  --card: color-mix(in srgb, rgb(255 255 255 / 0.28), rgb(24 24 24 / 0.55) calc(var(--night) * 100%));
+  --card-foreground: var(--foreground);
+  --popover: color-mix(in srgb, rgb(255 255 255 / 0.42), rgb(22 22 22 / 0.72) calc(var(--night) * 100%));
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: color-mix(in srgb, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.1) calc(var(--night) * 100%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, rgb(17 17 17 / 0.06), rgb(255 255 255 / 0.08) calc(var(--night) * 100%));
+  --muted-foreground: color-mix(in srgb, #111111, #d8d8d8 calc(var(--night) * 100%));
+  --accent: color-mix(in srgb, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.12) calc(var(--night) * 100%));
+  --accent-foreground: var(--foreground);
+  --destructive: var(--foreground);
+  --border: color-mix(in srgb, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.16) calc(var(--night) * 100%));
+  --input: color-mix(in srgb, rgb(17 17 17 / 0.16), rgb(255 255 255 / 0.2) calc(var(--night) * 100%));
+  --ring: var(--foreground);
   --glass-blur: 12px;
-  --glass-highlight: rgb(255 255 255 / 0.7);
-  --glass-edge: rgb(17 17 17 / 0.1);
+  --glass-highlight: color-mix(in srgb, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.18) calc(var(--night) * 100%));
+  --glass-edge: color-mix(in srgb, rgb(17 17 17 / 0.1), rgb(0 0 0 / 0.45) calc(var(--night) * 100%));
+  --glass-border: color-mix(in srgb, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.16) calc(var(--night) * 100%));
+  --glass-top: color-mix(in srgb, rgb(255 255 255 / 0.28), rgb(36 36 36 / 0.62) calc(var(--night) * 100%));
+  --glass-bottom: color-mix(in srgb, rgb(255 255 255 / 0.08), rgb(12 12 12 / 0.48) calc(var(--night) * 100%));
+  --glass-base: color-mix(in srgb, rgb(248 248 248 / 0.08), rgb(10 10 10 / 0.42) calc(var(--night) * 100%));
+  --glass-inset-top: color-mix(in srgb, rgb(255 255 255 / 0.22), rgb(48 48 48 / 0.42) calc(var(--night) * 100%));
+  --glass-inset-bottom: color-mix(in srgb, rgb(255 255 255 / 0.06), rgb(16 16 16 / 0.36) calc(var(--night) * 100%));
+  --glass-inset-base: color-mix(in srgb, rgb(255 255 255 / 0.06), rgb(12 12 12 / 0.28) calc(var(--night) * 100%));
+  --glass-chip-top: color-mix(in srgb, rgb(255 255 255 / 0.38), rgb(42 42 42 / 0.66) calc(var(--night) * 100%));
+  --glass-chip-bottom: color-mix(in srgb, rgb(255 255 255 / 0.1), rgb(14 14 14 / 0.5) calc(var(--night) * 100%));
+  --glass-chip-base: color-mix(in srgb, rgb(255 255 255 / 0.08), rgb(10 10 10 / 0.4) calc(var(--night) * 100%));
+  --glass-strong-top: color-mix(in srgb, rgb(255 255 255 / 0.52), rgb(32 32 32 / 0.82) calc(var(--night) * 100%));
+  --glass-strong-bottom: color-mix(in srgb, rgb(255 255 255 / 0.28), rgb(12 12 12 / 0.72) calc(var(--night) * 100%));
+  --glass-strong-base: color-mix(in srgb, rgb(255 255 255 / 0.24), rgb(8 8 8 / 0.62) calc(var(--night) * 100%));
+  --glass-sheen: color-mix(in srgb, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.14) calc(var(--night) * 100%));
+  --glass-sheen-mid: color-mix(in srgb, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06) calc(var(--night) * 100%));
+  --glass-hover: color-mix(in srgb, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12) calc(var(--night) * 100%));
+  --glass-active: color-mix(in srgb, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.16) calc(var(--night) * 100%));
 }
 
 html,
@@ -80,38 +96,32 @@ body,
 
 html {
   color-scheme: light;
+  font-size: 112.5%;
   scroll-padding-top: 6.5rem;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
-  color: #111111;
+  color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 500;
   line-height: 1.6;
-  font-synthesis: weight;
-  background: #ffffff;
+  font-synthesis: none;
+  background: var(--background);
 }
 
 body *:not(.font-emoji) {
-  font-weight: 700;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.font-serif {
-  font-family: var(--font-serif);
-  letter-spacing: 0.01em;
-  -webkit-text-stroke: 0.4px currentColor;
+  font-family: inherit;
+  font-weight: 500;
 }
 
 ::placeholder {
-  color: #111111;
+  color: var(--foreground);
   opacity: 0.72;
 }
 
@@ -124,15 +134,14 @@ h6,
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
-  -webkit-text-stroke: 0;
 }
 
 ::selection {
-  background: rgb(17 17 17 / 0.14);
+  background: color-mix(in srgb, var(--foreground) 18%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid #111111;
+  outline: 2px solid var(--foreground);
   outline-offset: 2px;
 }
 
@@ -147,15 +156,15 @@ h6,
   .liquid-glass-chip {
     isolation: isolate;
     overflow: hidden;
-    color: #111111;
-    border: 1px solid rgb(255 255 255 / 0.5);
+    color: var(--foreground);
+    border: 1px solid var(--glass-border);
     background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.08)),
-      rgb(248 248 248 / 0.08);
+      linear-gradient(180deg, var(--glass-top), var(--glass-bottom)),
+      var(--glass-base);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
-      inset 0 -18px 28px rgb(17 17 17 / 0.04),
-      0 16px 36px rgb(17 17 17 / 0.1);
+      inset 0 -18px 28px color-mix(in srgb, rgb(17 17 17 / 0.04), rgb(0 0 0 / 0.28) calc(var(--night) * 100%)),
+      0 16px 36px color-mix(in srgb, rgb(17 17 17 / 0.1), rgb(0 0 0 / 0.4) calc(var(--night) * 100%));
     backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
   }
@@ -175,9 +184,9 @@ h6,
     z-index: -1;
     border-radius: inherit;
     background:
-      radial-gradient(120% 70% at 8% -18%, rgb(255 255 255 / 0.62), transparent 46%),
+      radial-gradient(120% 70% at 8% -18%, var(--glass-sheen), transparent 46%),
       radial-gradient(70% 50% at 100% 110%, rgb(17 17 17 / 0.1), transparent 52%),
-      linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 0.18) 48%, transparent 60%);
+      linear-gradient(115deg, transparent 36%, var(--glass-sheen-mid) 48%, transparent 60%);
   }
 
   .liquid-glass-nav {
@@ -191,24 +200,24 @@ h6,
   .liquid-glass-inset {
     border-radius: calc(var(--radius) - 0.4rem);
     background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.06)),
-      rgb(255 255 255 / 0.06);
+      linear-gradient(180deg, var(--glass-inset-top), var(--glass-inset-bottom)),
+      var(--glass-inset-base);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.58),
-      inset 0 0 0 1px rgb(17 17 17 / 0.04);
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 0 0 1px var(--glass-edge);
   }
 
   .liquid-glass-chip {
     border-radius: 999px;
     background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.1)),
-      rgb(255 255 255 / 0.08);
+      linear-gradient(180deg, var(--glass-chip-top), var(--glass-chip-bottom)),
+      var(--glass-chip-base);
   }
 
   .liquid-glass-strong {
     background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.52), rgb(255 255 255 / 0.28)),
-      rgb(255 255 255 / 0.24);
+      linear-gradient(180deg, var(--glass-strong-top), var(--glass-strong-bottom)),
+      var(--glass-strong-base);
     backdrop-filter: blur(16px) saturate(1.15);
     -webkit-backdrop-filter: blur(16px) saturate(1.15);
   }
@@ -216,6 +225,22 @@ h6,
   .liquid-glass-sheen {
     animation: glass-sheen 9s ease-in-out infinite;
   }
+
+  .glass-active {
+    background: var(--glass-active);
+  }
+
+  .glass-hover:hover {
+    background: var(--glass-hover);
+  }
+}
+
+.scene-canvas {
+  filter: brightness(calc(1 - var(--night) * 0.55));
+}
+
+.ghost-trail {
+  filter: invert(var(--night));
 }
 
 @keyframes glass-sheen {

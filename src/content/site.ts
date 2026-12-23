@@ -6,7 +6,6 @@ export const site = {
     'A modern archive of unsettling fiction, house notes, and things that press against the other side of the pane.',
   storiesHeading: 'The archive',
   featuredHeading: 'Tonight’s reading',
-  houseHeading: 'House rules',
 } as const
 
 export const navItems = [

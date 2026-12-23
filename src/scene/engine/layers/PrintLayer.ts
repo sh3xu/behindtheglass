@@ -16,6 +16,15 @@ export class PrintLayer {
   private lastTrailY = 0
   private trailing = false
 
+  shift(dx: number, dy: number): void {
+    for (const print of this.prints) {
+      print.x += dx
+      print.y += dy
+    }
+    this.lastTrailX += dx
+    this.lastTrailY += dy
+  }
+
   stamp(hand: HandState, now: number, lifetimeMs = HAND_PRINT_MS): void {
     this.prints.push({
       side: hand.side,

@@ -6,7 +6,6 @@ export type Story = {
   year: string
   category: StoryCategory
   minutes: number
-  warning: string
   summary: string
   body: readonly string[]
 }
@@ -28,7 +27,6 @@ export const stories: readonly Story[] = [
     year: '2024',
     category: 'house',
     minutes: 8,
-    warning: '🕯️ Read with a light on.',
     summary: 'A still-life series of rooms that remember their occupants.',
     body: [
       'The clock in the west room does not keep time. It keeps company. At 2:11 the hands rest. At 2:12 they rest again. The household learned not to wind it after the second winter, when the ticking began to answer knocks that no one made.',
@@ -42,7 +40,6 @@ export const stories: readonly Story[] = [
     year: '2025',
     category: 'folklore',
     minutes: 7,
-    warning: '👻 Contains recorded knocking.',
     summary: 'Sound sketches taken in stairwells after midnight.',
     body: [
       'The first breath is yours. Count it if that helps. The second breath is the one the stairwell returns, warmer than the air, closer than the landing.',
@@ -56,7 +53,6 @@ export const stories: readonly Story[] = [
     year: '2025',
     category: 'unfinished',
     minutes: 9,
-    warning: '💀 Captions fade on a second reading.',
     summary: 'Printed matter from an archive that should have stayed closed.',
     body: [
       'The index was bound in tissue and stamped with a mark that left no ink, only a chill. Entries were alphabetical until M, then the letters began to sweat and rearrange themselves into names of people still living.',
@@ -70,7 +66,6 @@ export const stories: readonly Story[] = [
     year: '2026',
     category: 'house',
     minutes: 6,
-    warning: '👁️ The figure leans closer when you stop moving.',
     summary: 'An installation that answers only when the room is empty.',
     body: [
       'The pane was frosted from the inside. We hung a single lamp and left. In the morning the frost held two palm prints at shoulder height, as if someone had been waiting for the room to become unoccupied enough to be honest.',
@@ -84,7 +79,6 @@ export const stories: readonly Story[] = [
     year: '2026',
     category: 'folklore',
     minutes: 5,
-    warning: '🏚️ Do not set a place for it.',
     summary: 'A supper custom that keeps one seat unclaimed, and occupied.',
     body: [
       'In the houses along the canal, supper is laid for one more than the living. The extra chair faces the window. No one sits there. That is the point, and also the offering.',
@@ -98,7 +92,6 @@ export const stories: readonly Story[] = [
     year: '2026',
     category: 'unfinished',
     minutes: 7,
-    warning: '🦇 The last line is still being written.',
     summary: 'Weather notes from a night the drops arrived in sequence.',
     body: [
       'Ordinary rain is careless. This rain counted. One drop on the sill, a pause, two on the glass, a pause, then a run of numbers too high for weather and too patient for accident.',

@@ -22,19 +22,17 @@ export function CorrespondenceForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Leave a note for the house</CardTitle>
-        <CardDescription>
-          Correspondence is filed after midnight. Do not include your true address.
-        </CardDescription>
+        <CardTitle>Correspondence</CardTitle>
+        <CardDescription>A letter for the house.</CardDescription>
       </CardHeader>
       <CardContent>
         <form className="grid gap-4" onSubmit={onSubmit}>
           <div className="grid gap-2">
-            <Label htmlFor="visitor-name">Name you are willing to lose</Label>
-            <Input id="visitor-name" name="name" placeholder="A borrowed name" required />
+            <Label htmlFor="visitor-name">Name</Label>
+            <Input id="visitor-name" name="name" placeholder="Your name" required />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="visitor-note">What you heard behind the glass</Label>
+            <Label htmlFor="visitor-note">Message</Label>
             <Textarea
               id="visitor-note"
               name="note"

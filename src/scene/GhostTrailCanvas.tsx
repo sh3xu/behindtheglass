@@ -30,7 +30,7 @@ export function GhostTrailCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-40 h-svh w-screen"
+          className="ghost-trail pointer-events-none fixed inset-0 z-40 h-svh w-screen"
       aria-hidden="true"
     />
   )

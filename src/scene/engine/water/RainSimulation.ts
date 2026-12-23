@@ -74,6 +74,30 @@ export class RainSimulation {
     }
   }
 
+  shift(dx: number, dy: number): void {
+    if (dx === 0 && dy === 0) {
+      return
+    }
+
+    for (const drop of this.drops) {
+      drop.x += dx
+      drop.y += dy
+    }
+
+    const scaleX = this.canvas.width / this.width
+    const scaleY = this.canvas.height / this.height
+    this.ctx.save()
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0)
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
+    this.ctx.drawImage(this.droplets, dx * scaleX, dy * scaleY)
+    this.dropletsCtx.save()
+    this.dropletsCtx.setTransform(1, 0, 0, 1, 0, 0)
+    this.dropletsCtx.clearRect(0, 0, this.droplets.width, this.droplets.height)
+    this.dropletsCtx.drawImage(this.canvas, 0, 0)
+    this.dropletsCtx.restore()
+    this.ctx.restore()
+  }
+
   seed(): void {
     this.drops = []
     this.dropletsCtx.clearRect(0, 0, this.width, this.height)

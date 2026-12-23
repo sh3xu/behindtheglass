@@ -27,7 +27,7 @@ export function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        'inline-flex h-8 items-center justify-center rounded-full px-3 text-sm whitespace-nowrap transition-colors hover:bg-white/35 data-[state=active]:bg-white/72 data-[state=active]:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.9),0_6px_16px_rgb(17_17_17_/_0.08)]',
+        'glass-hover inline-flex h-8 items-center justify-center rounded-full px-3 text-sm whitespace-nowrap transition-colors data-[state=active]:bg-[var(--glass-active)] data-[state=active]:shadow-[inset_0_1px_0_var(--glass-highlight),0_6px_16px_rgb(0_0_0_/_0.12)]',
         className,
       )}
       {...props}

@@ -51,8 +51,10 @@ export class FigureLayer {
     assets: SceneAssets,
     width: number,
     height: number,
+    offsetX = 0,
+    offsetY = 0,
   ): void {
-    const layout = computeFigureLayout(this.state, assets.body, width, height)
+    const layout = computeFigureLayout(this.state, assets.body, width, height, offsetX, offsetY)
 
     ctx.save()
     ctx.globalAlpha = 0.92

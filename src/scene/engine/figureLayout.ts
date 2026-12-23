@@ -35,6 +35,8 @@ export function computeFigureLayout(
   body: { width: number; height: number },
   width: number,
   height: number,
+  offsetX = 0,
+  offsetY = 0,
 ): FigureLayout {
   const bodyAspect = body.width / Math.max(body.height, 1)
   const poseScale = figureScale(state)
@@ -54,9 +56,9 @@ export function computeFigureLayout(
     drawHeight = drawWidth / bodyAspect
   }
 
-  const x = width * 0.5 - drawWidth * 0.5
+  const x = width * 0.5 - drawWidth * 0.5 + offsetX
   const restY = Math.max(height * 0.05, height * 0.46 - drawHeight * 0.5)
-  const y = restY + state.approach * height * 0.03 - state.lunge * height * 0.04
+  const y = restY + state.approach * height * 0.03 - state.lunge * height * 0.04 + offsetY
 
   return {
     x,

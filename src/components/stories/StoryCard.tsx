@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom'
-import { HorrorText } from '@/components/ui/HorrorText'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   Card,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -12,7 +10,6 @@ import {
 } from '@/components/ui/card'
 import type { Story } from '@/content/stories'
 import { useHaunt } from '@/haunt/useHaunt'
-import { liquidGlassInset } from '@/lib/liquidGlass'
 
 type StoryCardProps = {
   story: Story
@@ -39,12 +36,7 @@ export function StoryCard({ story, featured = false }: StoryCardProps) {
         <CardTitle className={featured ? 'text-3xl' : undefined}>{story.title}</CardTitle>
         <CardDescription>{story.summary}</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1">
-        <p className={`${liquidGlassInset} p-3 text-sm text-foreground`}>
-          <HorrorText text={story.warning} />
-        </p>
-      </CardContent>
-      <CardFooter>
+      <CardFooter className="mt-auto">
         <Button asChild variant={featured ? 'default' : 'outline'} size="sm">
           <Link to={`/stories/${story.slug}`}>Read the tale</Link>
         </Button>

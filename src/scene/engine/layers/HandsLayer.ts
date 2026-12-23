@@ -42,10 +42,18 @@ export class HandsLayer {
   readonly left: HandState
   readonly right: HandState
   private layout: FigureLayout | null = null
+  private activeSide: HandSide = 'left'
 
   constructor(width: number, height: number) {
     this.left = createHand('left', width * 0.28, height * 0.32)
     this.right = createHand('right', width * 0.72, height * 0.4)
+  }
+
+  shift(dx: number, dy: number): void {
+    this.left.x += dx
+    this.left.y += dy
+    this.right.x += dx
+    this.right.y += dy
   }
 
   press(side: HandSide, now: number): void {
@@ -60,14 +68,20 @@ export class HandsLayer {
     now: number,
     pointer: PointerSnapshot,
     layout: FigureLayout,
-    width: number,
+    _width: number,
     _height: number,
     reducedMotion: boolean,
   ): void {
     this.layout = layout
-    const activeSide: HandSide = pointer.x < width * 0.5 ? 'left' : 'right'
-    this.updateHand(this.left, dt, now, pointer, activeSide, layout, reducedMotion, 0)
-    this.updateHand(this.right, dt, now, pointer, activeSide, layout, reducedMotion, 1.7)
+    const centerX = layout.x + layout.width * 0.5
+    const band = Math.max(18, layout.width * 0.08)
+    if (pointer.x < centerX - band) {
+      this.activeSide = 'left'
+    } else if (pointer.x > centerX + band) {
+      this.activeSide = 'right'
+    }
+    this.updateHand(this.left, dt, now, pointer, this.activeSide, layout, reducedMotion, 0)
+    this.updateHand(this.right, dt, now, pointer, this.activeSide, layout, reducedMotion, 1.7)
   }
 
   draw(
@@ -117,22 +131,15 @@ export class HandsLayer {
     const rawY = following
       ? pointer.y
       : rest.y + Math.cos(now * 0.00028 + phase) * drift * 0.7
-    const target = clampArmTarget(hand.side, rawX, rawY, layout, size)
     const shoulder = shoulderFor(layout, hand.side)
     const currentAngle = Math.atan2(hand.y - shoulder.y, hand.x - shoulder.x)
-    const currentDistance = Math.hypot(hand.x - shoulder.x, hand.y - shoulder.y)
+    const target = clampArmTarget(hand.side, rawX, rawY, layout, size, currentAngle)
 
     const followTau = reducedMotion ? REDUCED_HAND_FOLLOW_TAU : HAND_FOLLOW_TAU
     const rotateTau = reducedMotion ? REDUCED_HAND_ROTATE_TAU : HAND_ROTATE_TAU
-    const nextAngle = dampAngle(currentAngle, target.angle, followTau, dt)
-    const nextDistance = damp(currentDistance, target.distance, followTau, dt)
-    const settled = clampArmTarget(
-      hand.side,
-      shoulder.x + Math.cos(nextAngle) * nextDistance,
-      shoulder.y + Math.sin(nextAngle) * nextDistance,
-      layout,
-      size,
-    )
+    const nextX = damp(hand.x, target.x, followTau, dt)
+    const nextY = damp(hand.y, target.y, followTau, dt)
+    const settled = clampArmTarget(hand.side, nextX, nextY, layout, size, currentAngle)
     hand.vx = (settled.x - hand.x) / Math.max(dt, 0.001)
     hand.vy = (settled.y - hand.y) / Math.max(dt, 0.001)
     hand.x = settled.x

@@ -13,6 +13,10 @@ export class WaterSimulation {
     this.refraction.resize(width, height, dpr)
   }
 
+  shift(dx: number, dy: number): void {
+    this.rain.shift(dx, dy)
+  }
+
   seed(_width: number, _height: number): void {
     this.rain.seed()
   }

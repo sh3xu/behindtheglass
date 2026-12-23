@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { HorrorEmoji } from '@/components/ui/HorrorEmoji'
-import { Separator } from '@/components/ui/separator'
 import { site } from '@/content/site'
 import { liquidGlass, liquidGlassChip } from '@/lib/liquidGlass'
 import { cn } from '@/lib/utils'
@@ -18,18 +17,14 @@ export function SiteFooter() {
             <p className="mt-1 text-sm text-muted-foreground">{site.tagline}</p>
           </div>
           <div className="flex gap-2 text-sm text-foreground">
-            <Link to="/stories" className={cn(liquidGlassChip, 'px-4 py-2 hover:bg-white/30')}>
+            <Link to="/stories" className={cn(liquidGlassChip, 'glass-hover px-4 py-2')}>
               Archive
             </Link>
-            <Link to="/house" className={cn(liquidGlassChip, 'px-4 py-2 hover:bg-white/30')}>
+            <Link to="/house" className={cn(liquidGlassChip, 'glass-hover px-4 py-2')}>
               House notes
             </Link>
           </div>
         </div>
-        <Separator />
-        <p className="text-xs tracking-wide text-muted-foreground uppercase">
-          Click the glass. Drag if you must. The prints fade. The attention does not.
-        </p>
       </div>
     </footer>
   )

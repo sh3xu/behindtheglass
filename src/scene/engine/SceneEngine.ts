@@ -1,4 +1,5 @@
 import { loadSceneAssets } from '@/scene/assets'
+import { damp } from '@/scene/math'
 import { MAX_DPR } from '@/scene/constants'
 import { computeFigureLayout } from '@/scene/engine/figureLayout'
 import { FigureLayer } from '@/scene/engine/layers/FigureLayer'
@@ -34,6 +35,11 @@ export class SceneEngine {
   private lastTime = 0
   private reducedMotion = false
   private shake = 0
+  private offsetX = 0
+  private offsetY = 0
+  private targetOffsetX = 0
+  private targetOffsetY = 0
+  private offsetReady = false
   private disposed = false
   private resizeObserver: ResizeObserver | null = null
 
@@ -77,6 +83,29 @@ export class SceneEngine {
 
   setReducedMotion(reduced: boolean): void {
     this.reducedMotion = reduced
+  }
+
+  setSceneOffset(x: number, y: number): void {
+    this.targetOffsetX = x
+    this.targetOffsetY = y
+    if (!this.offsetReady) {
+      this.offsetReady = true
+      this.applyOffset(x, y)
+    }
+  }
+
+  private applyOffset(x: number, y: number): void {
+    const dx = x - this.offsetX
+    const dy = y - this.offsetY
+    if (dx === 0 && dy === 0) {
+      return
+    }
+    this.offsetX = x
+    this.offsetY = y
+    this.hands.shift(dx, dy)
+    this.prints.shift(dx, dy)
+    this.water.shift(dx, dy)
+    this.pointer.setSideSplit(0.5 + x / this.size.width)
   }
 
   handleHaunt(event: HauntDispatch): void {
@@ -128,6 +157,7 @@ export class SceneEngine {
     this.sceneBuffer = this.createBuffer(width, height, dpr)
     this.frostBuffer = this.createBuffer(width, height, dpr)
     this.grain.prepare(this.ctx)
+    this.pointer.setSideSplit(0.5 + this.offsetX / width)
   }
 
   private createBuffer(width: number, height: number, dpr: number): Buffer {
@@ -170,6 +200,13 @@ export class SceneEngine {
 
   private update(dt: number, now: number): void {
     const pointer = this.pointer.snapshot()
+    const nextOffsetX = this.reducedMotion
+      ? this.targetOffsetX
+      : damp(this.offsetX, this.targetOffsetX, 0.16, dt)
+    const nextOffsetY = this.reducedMotion
+      ? this.targetOffsetY
+      : damp(this.offsetY, this.targetOffsetY, 0.16, dt)
+    this.applyOffset(nextOffsetX, nextOffsetY)
     this.figure.update(dt, now, pointer.lastActiveAt, this.reducedMotion)
     if (this.assets) {
       const layout = computeFigureLayout(
@@ -177,6 +214,8 @@ export class SceneEngine {
         this.assets.body,
         this.size.width,
         this.size.height,
+        this.offsetX,
+        this.offsetY,
       )
       this.hands.update(
         dt,
@@ -217,7 +256,7 @@ export class SceneEngine {
     sceneCtx.setTransform(dpr, 0, 0, dpr, 0, 0)
     sceneCtx.clearRect(0, 0, width, height)
     drawGlass(sceneCtx, width, height)
-    this.figure.draw(sceneCtx, this.assets, width, height)
+    this.figure.draw(sceneCtx, this.assets, width, height, this.offsetX, this.offsetY)
     this.hands.draw(sceneCtx, this.assets, width, height)
 
     const frostCtx = this.frostBuffer.ctx
